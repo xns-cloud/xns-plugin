@@ -1,0 +1,15 @@
+{
+  "name": "xns",
+  "owner": {
+    "name": "SCP Corp",
+    "url": "https://xns.tech"
+  },
+  "description": "XNS cloud storage for Claude Code.",
+  "plugins": [
+    {
+      "name": "xns-relayer",
+      "source": "./plugins/xns-relayer",
+      "description": "XNS Relayer MCP: 23 tools that set up and manage an XNS Relayer on your machine and work with the files stored through it."
+    }
+  ]
+}

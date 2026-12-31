@@ -1,0 +1,39 @@
+default:
+  tags: [scp-runner]
+
+stages:
+  - test
+
+test:
+  stage: test
+  image: node:24
+  variables:
+    DISABLE_AUTOUPDATER: "1"
+  script:
+    - node --test "test/*.test.mjs"
+    - npm install --global @anthropic-ai/claude-code@2.1.358
+    # The root holds the list and the plugin's folder its own files, so both are checked. A copy whose
+    # plugin has no name must be refused twice, which shows that both checks ran and that they can fail.
+    - |
+      folders=". plugins/xns-relayer"
+      for folder in $folders; do
+        claude plugin validate --strict "$folder"
+      done
+      cp -R . /tmp/no-name
+      node -e '
+        const fs = require("node:fs");
+        const { name, ...rest } = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+        fs.writeFileSync(process.argv[1], JSON.stringify(rest));
+      ' /tmp/no-name/plugins/xns-relayer/.claude-plugin/plugin.json
+      refused=0
+      for folder in $folders; do
+        claude plugin validate --strict "/tmp/no-name/$folder" || refused=$((refused + 1))
+      done
+      if [ "$refused" != 2 ]; then
+        echo "A plugin with no name was refused $refused times, not 2."
+        exit 1
+      fi
+    - bash test/real-claude.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"

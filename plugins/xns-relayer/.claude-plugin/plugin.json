@@ -1,0 +1,16 @@
+{
+  "name": "xns-relayer",
+  "displayName": "XNS Relayer MCP",
+  "version": "1.0.0",
+  "description": "XNS Relayer MCP: 23 tools that set up and manage an XNS Relayer on your machine and work with the files stored through it.",
+  "author": {
+    "name": "SCP Corp",
+    "url": "https://xns.tech"
+  },
+  "homepage": "https://xns.tech/start",
+  "repository": "https://github.com/xns-cloud/xns-plugin",
+  "license": "Apache-2.0",
+  "documentationUrl": "https://xns.tech/docs/mcp",
+  "privacyPolicyUrl": "https://xns.tech/privacy-policy",
+  "termsOfServiceUrl": "https://xns.tech/tos"
+}
