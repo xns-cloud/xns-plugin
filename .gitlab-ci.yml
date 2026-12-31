@@ -13,7 +13,8 @@ test:
     - node --test "test/*.test.mjs"
     - npm install --global @anthropic-ai/claude-code@2.1.358
     # The root holds the list and the plugin's folder its own files, so both are checked. A copy whose
-    # plugin has no name must be refused twice, which shows that both checks ran and that they can fail.
+    # plugin has no name must be refused twice for that reason, which shows that both checks ran and
+    # that they can fail.
     - |
       folders=". plugins/xns-relayer"
       for folder in $folders; do
@@ -27,10 +28,12 @@ test:
       ' /tmp/no-name/plugins/xns-relayer/.claude-plugin/plugin.json
       refused=0
       for folder in $folders; do
-        claude plugin validate --strict "/tmp/no-name/$folder" || refused=$((refused + 1))
+        if claude plugin validate --strict "/tmp/no-name/$folder" >/tmp/refusal.txt; then continue; fi
+        cat /tmp/refusal.txt
+        if grep -q 'name: Invalid input' /tmp/refusal.txt; then refused=$((refused + 1)); fi
       done
       if [ "$refused" != 2 ]; then
-        echo "A plugin with no name was refused $refused times, not 2."
+        echo "A plugin with no name was refused for it $refused times, not 2."
         exit 1
       fi
     - bash test/real-claude.sh

@@ -80,5 +80,5 @@ assert.deepEqual(
     },
   ],
 );
-console.log('xns-relayer@xns 1.0.0 is installed and on, and starts npx @xns-cloud/relayer-mcp@latest');
+console.log('xns-relayer@xns 1.0.0 is installed and on, with the command npx @xns-cloud/relayer-mcp@latest');
 EOF
